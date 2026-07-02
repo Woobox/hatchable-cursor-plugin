@@ -1,0 +1,25 @@
+{
+  "name": "hatchable",
+  "version": "1.0.0",
+  "description": "Build and ship full-stack web apps without leaving Cursor. Hosting, Postgres, auth, cron, email, and AI endpoints, all operated by your agent over MCP: write files, deploy, get a live URL.",
+  "author": {
+    "name": "Hatchable",
+    "email": "george@hatchable.com"
+  },
+  "homepage": "https://hatchable.com",
+  "repository": "https://github.com/Woobox/hatchable-cursor-plugin",
+  "license": "MIT",
+  "keywords": [
+    "deploy",
+    "hosting",
+    "full-stack",
+    "postgres",
+    "database",
+    "cron",
+    "email",
+    "auth",
+    "ai",
+    "app-platform"
+  ],
+  "logo": "assets/logo.svg"
+}

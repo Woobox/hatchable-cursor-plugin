@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="51 70 410 410" width="512" height="512">
+  <!--
+    Hatchable favicon. Transparent background, bright yolk egg (#F5B840)
+    with an ink crack. There is NO dark fill anywhere on purpose: a dark
+    tile makes browsers add a light "auto-contrast" pill behind the icon
+    on dark tab strips (the bug this avoids). A saturated yolk egg reads
+    on both light and dark tabs with no per-color-scheme swapping, so no
+    prefers-color-scheme media query is needed. The viewBox is cropped to
+    the egg's bounding box so the egg fills the icon at small sizes.
+
+    The zigzag "crack" is clipped to the egg silhouette so the rounded
+    stroke endcaps don't spill past the egg's edge.
+  -->
+  <defs>
+    <clipPath id="egg-clip">
+      <path d="M 256 80 C 160 80, 110 220, 110 320 C 110 420, 180 470, 256 470 C 332 470, 402 420, 402 320 C 402 220, 352 80, 256 80 Z"/>
+    </clipPath>
+  </defs>
+  <path d="M 256 80 C 160 80, 110 220, 110 320 C 110 420, 180 470, 256 470 C 332 470, 402 420, 402 320 C 402 220, 352 80, 256 80 Z" fill="#F5B840"/>
+  <g clip-path="url(#egg-clip)">
+    <path d="M 115 280 L 180 320 L 240 260 L 290 310 L 340 250 L 398 305" fill="none" stroke="#15120D" stroke-width="40" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+---
+description: Working with Hatchable (hatchable.com). Apply whenever the user wants to build, change, deploy, or debug an app hosted on Hatchable or *.hatchable.site, or wants to ship a web app without managing servers.
+alwaysApply: false
+---
+
+# Hatchable
+
+Hatchable is an app platform operated entirely through its MCP server (the `hatchable` tools). You build full-stack apps by writing files (HTML, JS, SQL, TOML) into a Hatchable project, then calling `deploy`. Apps run at `https://<slug>.hatchable.site`, with custom domains available.
+
+## The loop
+
+1. Find or create the project: `list_projects`, `search_projects`, `create_project`.
+2. Before writing code, call `list_skills` with a query for the task, then `read_skill` on the matches. Skills are short canonical patterns with working code (API routes, auth, data, cron, email, storage, pages, AI). Skipping them is the top cause of broken Hatchable apps.
+3. Write code with `write_files` or `patch_file`.
+4. `deploy`, then check the returned status. On failure, `read_skill("debug-a-failing-deploy")` and use `view_logs`.
+5. Fetch the live URL to verify before telling the user it works.
+
+## Platform defaults (fighting these breaks deploys)
+
+- Every `api/*.js` and `mcp/*.js` file must have `export const access = 'public' | 'member' | 'admin' | 'scheduler'`. Deploys are rejected when it is missing.
+- No build step and no npm installs. Source is production. Framework imports (Next, Prisma, Drizzle, and friends) are rejected at deploy.
+- Identity is the platform's job. Never build login forms, sessions, or users tables; the edge authenticates callers before your handler runs, and you read the caller from `req.member`.
+- Raw SQL over ORMs: `db.query` from the `hatchable` SDK. Never guess the schema, call `get_schema` first.
+- Imports that resolve on the runtime: the `hatchable` SDK, your own `lib/*.js` modules, and `node:*` builtins. Nothing else.
+- Cron floor is one hour. Read the `scheduler` skill for anything faster or one-shot.
+
+When unsure about platform behavior, `read_skill` or `search_documentation` beats guessing from general web knowledge.
