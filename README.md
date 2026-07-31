@@ -13,7 +13,7 @@ Build and ship full-stack web apps without leaving Cursor. Hatchable hosts every
   </picture>
 </a>
 
-Install the full plugin (MCP server plus a rule, a skill, and a command) from the Cursor Marketplace, or click the button above to add just the MCP server.
+Install the full plugin (MCP server plus a subagent, a rule, a skill, and a command) from the Cursor Marketplace, or click the button above to add just the MCP server.
 
 ## What you can do
 
@@ -39,6 +39,7 @@ You can revoke access at any time from the same settings page.
 | Component | What it does |
 | --- | --- |
 | MCP server | Connects Cursor to your Hatchable account: projects, files, deploys, SQL, logs, cron, docs search |
+| Subagent | `builder`, hand it a whole app request and it creates the project, writes the code, deploys, verifies, and returns the live URL |
 | Rule | Teaches the agent the Hatchable build loop and the platform constraints that make deploys succeed |
 | Skill | `build-on-hatchable`, an end-to-end recipe from empty project to verified live URL |
 | Command | `/deploy-to-hatchable`, take the app you are working on live |
@@ -51,6 +52,9 @@ The platform also serves its own pattern library to the agent at runtime (`list_
 - [Developer docs](https://hatchable.com/docs)
 - [Deploy from Cursor guide](https://hatchable.com/howto/deploy-from-cursor)
 - [App gallery](https://hatchable.com/apps)
+- [Terms of service](https://hatchable.com/terms) and [privacy policy](https://hatchable.com/privacy)
+
+Hatchable does not use your project code or data to train AI models.
 
 ## Developing this plugin
 

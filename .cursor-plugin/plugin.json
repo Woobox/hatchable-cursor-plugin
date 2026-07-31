@@ -1,6 +1,6 @@
 {
   "name": "hatchable",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Build and ship full-stack web apps without leaving Cursor. Hosting, Postgres, auth, cron, email, and AI endpoints, all operated by your agent over MCP: write files, deploy, get a live URL.",
   "author": {
     "name": "Hatchable",
